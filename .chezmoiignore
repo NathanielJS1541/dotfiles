@@ -1,0 +1,4 @@
+# Ignore the repo license and readme on all machines.
+LICENSE
+README.md
+
