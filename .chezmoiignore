@@ -2,3 +2,12 @@
 LICENSE
 README.md
 
+# Ignore platform-specific config paths where they don't apply.
+{{- if eq .chezmoi.os "windows" }}
+# The tealdeer config is stored in scoop/persist/tealdeer/ on windows.
+.config/tealdeer/
+{{- end }}
+{{- if ne .chezmoi.os "windows" }}
+# Scoop is only used on Windows.
+scoop/
+{{- end }}

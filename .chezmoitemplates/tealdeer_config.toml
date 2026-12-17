@@ -1,0 +1,59 @@
+[directories]
+custom_pages_dir = "~/.local/share/tealdeer/pages/"
+
+[display]
+compact = false
+placeholder_format = "both"
+show_title = false
+use_pager = false
+
+[display.indent]
+base = 2
+command = 6
+
+[search]
+languages = ["en"]
+# Search the current platform first, then search linux and common commands
+# before windows, before searching all remaining platforms.
+platforms = ["current", "linux", "common", "windows", "all"]
+
+[updates]
+auto_update = true
+auto_update_interval_hours = 24
+download_languages = ["en"]
+tls_backend = "rustls-with-native-roots"
+
+[style.description]
+foreground = "white"
+#background = ""
+underline = false
+bold = true
+italic = false
+
+[style.command_name]
+foreground = "red"
+#background = ""
+underline = false
+bold = false
+italic = false
+
+[style.example_text]
+foreground = "green"
+#background = ""
+underline = false
+bold = false
+italic = false
+
+[style.example_code]
+foreground = "cyan"
+#background = ""
+underline = false
+bold = false
+italic = false
+
+[style.example_variable]
+foreground = "yellow"
+#background = ""
+underline = false
+bold = true
+italic = false
