@@ -10,6 +10,12 @@ described below. Some of the configurations may require additional programs to
 be installed on your machine; see [requirements](#requirements) for a complete
 list.
 
+> [!WARNING]
+> This repo includes a [`chezmoi` config template](.chezmoi.toml.tmpl). This
+> will cause `chezmoi init` to create or update the
+> [config file](https://www.chezmoi.io/reference/configuration-file/) on your
+> machine. This **will** overwrite any existing `chezmoi` config file!
+
 1. [Install `chezmoi`](https://www.chezmoi.io/install/).
 2. Initialise `chezmoi` with this repository using either SSH or HTTPS:
    - Using SSH: `chezmoi init git@github.com:NathanielJS1541/dotfiles.git`
