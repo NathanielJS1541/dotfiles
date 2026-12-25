@@ -1,0 +1,55 @@
+# Conventional commit message. The items in [] are optional.
+# <type>[(<scope>)][!]: <description> #<issue>
+# Ideally, this should be 50 chars or fewer! --->|
+
+
+# Commit body, optionally explaining why the changes are being made. The
+# body should be separated from the message by a blank line.
+# Each line of the commit body should wrap at 72 characters. --------->|
+
+
+# Commit footers, providing metadata in commit messages. There must be a
+# blank line between the commit body (or message) and footers. The
+# footer tokens should use `-` in place of whitespace, with the
+# exception of `BREAKING CHANGE`.
+#
+# Note that these form "key: value" pairs, so the lines here should not
+# wrap.
+#
+# If the commit includes a breaking change, it should be indicated in
+# the conventional commit message with "!", and the "BREAKING CHANGE"
+# footer should be used:
+# BREAKING CHANGE: <breaking change description>
+#
+# If the commit was authored by multiple people, list each additional
+# contributor as follows:
+# Co-authored-by: Full Name <username@email.com>
+#
+# If the commit resolves an issue, work item, or similar, link it to the
+# commit using the Fixes, Closes, or Resolves keyword for each issue:
+# Fixes: #1234
+#
+# If the commit is related to another commit, or an issue that it
+# doesn't directly resolve, link it to this commit using the Refs
+# keyword:
+# Refs: #1234
+# Refs: abc1234
+
+# Each section of the commit should be populated as follows:
+#
+# <description>:
+# - Should be lowercase unless mentioning proper nouns, class names,
+#   etc.
+# - Should use the "imperative mood" (i.e. "add user auth" instead of
+#   "added user auth")
+# - Should not end with a full stop or similar punctuation
+# <type>:
+# - Should be one of the allowed types, defined by the project
+# - Commonly one of the following: feat, fix, build, chore, ci, docs,
+#   style, refactor, revert, perf, or test
+# <scope>:
+# - A noun describing a section of the codebase
+# <breaking change description>:
+# - Should be lowercase unless mentioning proper nouns, class names,
+#   etc.
+# - Should not break across multiple lines

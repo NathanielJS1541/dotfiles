@@ -1,0 +1,277 @@
+[alias]
+	last = log -1 HEAD --stat
+{{- if eq .chezmoi.os "windows" }}
+	quick-stats = ! ~/scoop/apps/git-quick-stats/current/git-quick-stats
+{{- end }}
+	undo = reset HEAD~1 --mixed
+
+[am]
+	keepcr = false
+	messageId = true
+
+[apply]
+	ignoreWhitespace = false
+	whitespace = fix
+
+[blame]
+	coloring = repeatedLines
+	markIgnoredLines = true
+	markUnblamableLines = true
+
+[branch]
+	autoSetupMerge = always
+	autoSetupRebase = always
+	sort = -committerdate
+
+[checkout]
+	defaultRemote = origin
+	guess = true
+	thresholdForParallelism = 100
+	workers = 0
+
+[clean]
+	requireForce = true
+
+[column]
+	ui = auto
+
+[commit]
+	cleanup = strip
+	gpgSign = true
+	status = true
+	template = ~/.config/git/commit_template
+	verbose = true
+
+[core]
+{{- if eq .chezmoi.os "windows" }}
+	# On Windows, default to converting CRLF endings in text files to LF when
+	# they are added to the index, and vice-versa when text files are checked
+	# out onto the file system.
+	autocrlf = true
+{{- else }}
+	# On UNIX-based systems, default to converting any accidental CRLF endings
+	# in text files to LF when they are added to the index, but do not change
+	# the line endings when text files are checked out onto the file system.
+	autocrlf = input
+{{- end }}
+	commitGraph = true
+	editor = nvim
+	fsmonitor = true
+{{- if eq .chezmoi.os "windows" }}
+	hideDotFiles = dotGitOnly
+	longPaths = true
+{{- end }}
+	multiPackIndex = true
+	preloadIndex = true
+	# Fail any command that would cause an irreversible CRLF conversion to a
+	# file.
+	safecrlf = true
+{{- if eq .chezmoi.os "windows" }}
+	# Use the Windows OpenSSH client instead of Git for Windows' bundled SSH so
+	# Git can access keys loaded into the Windows OpenSSH agent.
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+{{- else if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+	# Use the Windows OpenSSH in WSL so Git can access the same keys loaded into
+	# the host's OpenSSH agent.
+	sshCommand = /mnt/c/Windows/System32/OpenSSH/ssh.exe
+{{- end }}
+	symlinks = true
+	# Test `mtime` with `git update-index --test-untracked-cache` before
+	# using untrackedCache!
+	untrackedCache = true
+	whitespace = blank-at-eol,space-before-tab,blank-at-eof,incomplete-line
+
+[credential]
+	# Clear any existing credential helpers.
+	helper =
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+	# Use the Windows Git Credential Manager in WSL so credentials from the
+	# Windows host can be accessed.
+{{-   $profile := output "sh" "-c" "cd /mnt/c && exec cmd.exe /c 'echo %USERPROFILE%'" | trim }}
+{{-   $home := output "wslpath" "-u" $profile | trim }}
+{{-   $gcm := printf "%s/scoop/apps/git/current/ucrt64/bin/git-credential-manager.exe" $home }}
+	helper = {{ $gcm | quote }}
+{{- else }}
+	# Use the cross-platform git-credential-manager.
+	helper = manager
+{{- end }}
+
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = zebra
+	colorMovedWS = allow-indentation-change
+	mnemonicPrefix = true
+	submodule = log
+	tool = nvimdiff
+	wsErrorHighlight = all
+
+[fetch]
+	all = true
+	fsckObjects = true
+	output = full
+	parallel = 0
+	prune = true
+	pruneTags = false
+	recurseSubmodules = on-demand
+	writeCommitGraph = true
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	process = git-lfs filter-process
+	required = true
+	smudge = git-lfs smudge -- %f
+
+[format]
+	commitListFormat = modern
+	coverLetter = true
+	from = true
+	notes = true
+	pretty = fuller
+	useAutoBase = true
+
+[gc]
+	auto = 1024
+	writeCommitGraph = true
+
+[gpg]
+	format = openpgp
+	minTrustLevel = fully
+{{- if eq .chezmoi.os "windows" }}
+	# Use GnuPG for signing on Windows.
+	program = C:/Program Files/GnuPG/bin/gpg.exe
+{{- else if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+	# Use the Windows GnuPG in WSL so signing uses the host's GPG keyring.
+	program = /mnt/c/Program Files/GnuPG/bin/gpg.exe
+{{- end }}
+
+[grep]
+	column = true
+	lineNumber = true
+	patternType = extended
+	threads = 0
+
+[help]
+	autoCorrect = prompt
+{{- if eq .chezmoi.os "windows" }}
+	format = web
+{{- else }}
+	format = man
+{{- end }}
+
+[include]
+	# Use the colours defined by the Dracula theme.
+	path = ~/.config/git/dracula_dark_theme
+
+[index]
+	threads = 0
+	version = 4
+
+[init]
+	defaultBranch = main
+	defaultObjectFormat = sha256
+	defaultRefStorageFormat = reftable
+
+[log]
+	abbrevCommit = true
+	date = iso
+	decorate = auto
+	follow = true
+	mailmap = true
+	showRoot = true
+
+[maintenance]
+	auto = true
+	strategy = incremental
+
+[merge]
+	conflictStyle = zdiff3
+	directoryRenames = true
+	ff = only
+	stat = true
+	tool = nvimdiff
+
+[mergetool]
+	keepBackup = false
+	prompt = false
+
+[pack]
+	threads = 0
+	useSparse = true
+	writeReverseIndex = true
+
+[protocol]
+	version = 2
+
+[pull]
+	ff = only
+
+[push]
+	autoSetupRemote = true
+	default = current
+	followTags = true
+	gpgSign = if-asked
+	negotiate = true
+	recurseSubmodules = check
+	useForceIfIncludes = true
+
+[rebase]
+	missingCommitsCheck = error
+	stat = true
+
+[receive]
+	fsckObjects = true
+
+[rerere]
+	autoUpdate = true
+	enabled = true
+
+[revert]
+	reference = true
+
+[safe]
+	bareRepository = explicit
+{{- if eq .chezmoi.hostname "Nats_ThinkBook" }}
+	directory = %(prefix)///NASPi/archive/Source/*
+{{- end }}
+
+[sendemail]
+	annotate = true
+	confirm = always
+	from = {{ .git.email }}
+	multiEdit = true
+	smtpEncryption = {{ .git.smtpEncryption }}
+	smtpServer = {{ .git.smtpServer }}
+	smtpServerPort = {{ .git.smtpServerPort }}
+	smtpUser = {{ .git.smtpUser }}
+	validate = true
+
+[stash]
+	index = true
+	showIncludeUntracked = true
+	showStat = true
+
+[status]
+	aheadBehind = true
+	branch = true
+	compareBranches = @{upstream} @{push}
+	showUntrackedFiles = all
+	submoduleSummary = true
+
+[submodule]
+	fetchJobs = 0
+	recurse = false
+
+[tag]
+	gpgSign = true
+	sort = version:refname
+
+[transfer]
+	fsckObjects = true
+
+[user]
+	email = {{ .git.email }}
+	name = {{ .git.name }}
+	signingKey = {{ .git.signingKey }}

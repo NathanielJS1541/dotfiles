@@ -1,0 +1,14 @@
+# By default, automatically detect whether a file should be treated as text or
+# binary. The line endings in text files are normalised to LF when committed (if
+# they do not already contain CRLF endings in the index), and may be converted
+# to CRLF on checkout.
+#
+# The eol attribute is not specified here; on checkout text files will use the
+# line endings determined by `core.autocrlf` or `core.eol`. If neither of these
+# are set, the default is `eol=crlf` on Windows, and `eol=lf` on all other
+# platforms.
+* text=auto
+
+# LF line endings should always be used for the git configuration and template
+# files. Note that this assumes all files in dot_config/git/ are text files.
+dot_config/git/* text eol=lf

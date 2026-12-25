@@ -7,6 +7,54 @@ progress = true
 [completion]
     custom = true
 
+# Git configuration data.
+{{ writeToStdout "Configuring git...\n" }}
+{{- $gitEmail := promptStringOnce
+    .
+    "git.email"
+    "What is your git committer / author email address"
+-}}
+{{- $gitName := promptStringOnce
+    .
+    "git.name"
+    "What is your git committer / author name"
+-}}
+{{- $gitSigningKey := promptStringOnce
+    .
+    "git.signingKey"
+    "What is the ID or fingerprint of the gpg key that should be used to sign tags and commits"
+-}}
+{{- $gitEncryptionTypes := list "ssl" "tls" -}}
+{{- $gitSmtpEncryption := promptChoiceOnce
+    .
+    "git.smtpEncryption"
+    "What encryption should git send-email use when starting an SMTP connection"
+    $gitEncryptionTypes
+-}}
+{{- $gitSmtpServer := promptStringOnce
+    .
+    "git.smtpServer"
+    "Which outgoing SMTP server should git send-email use"
+-}}
+{{- $gitSmtpServerPort := promptIntOnce
+    .
+    "git.smtpServerPort"
+    "Which port should git send-email use to talk to the outgoing SMTP server"
+-}}
+{{- $gitSmtpUser := promptStringOnce
+    .
+    "git.smtpUser"
+    "What username should git send-email use when authenticating with the outgoing SMTP server"
+-}}
+[data.git]
+    email = {{ $gitEmail | quote }}
+    name = {{ $gitName | quote }}
+    signingKey = {{ $gitSigningKey | quote }}
+    smtpEncryption = {{ $gitSmtpEncryption | quote }}
+    smtpServer = {{ $gitSmtpServer | quote }}
+    smtpServerPort = {{ $gitSmtpServerPort }}
+    smtpUser = {{ $gitSmtpUser | quote }}
+
 [edit]
     command = "nvim"
 
